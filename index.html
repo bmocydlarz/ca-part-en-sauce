@@ -58,6 +58,18 @@ main{flex:1;padding:12px 16px 24px}
 .q small{display:block;font:400 17px/1.2 var(--tit);color:var(--mout);margin-bottom:12px}
 .q mark{background:none;color:var(--mout);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .q .t{display:inline-block;width:3.4em;border-bottom:4px solid var(--mout)}
+main:has(.vq){padding-top:0}
+.vq{margin:8px -16px 0;background:var(--ket);color:var(--mayo);text-align:center;padding:22px 20px 26px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.vq.nul{background:var(--gris);margin-bottom:14px}.vq.nul .vt{font-size:36px}
+.vq>p{font-weight:700;font-size:18px}
+.va{font-size:88px;line-height:1.15;margin-top:4px}
+.vq .vt{font:400 60px/1.02 var(--tit);color:var(--mout);text-shadow:3px 3px 0 var(--encre);overflow-wrap:anywhere}
+.vp{display:inline-block;background:var(--mayo);color:var(--ket2);border-radius:99px;padding:5px 16px;font-size:19px;margin-top:12px}
+.vc{background:var(--ard);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:20px;line-height:1.32;font-weight:650;text-wrap:pretty}
+.vc mark{background:none;color:var(--mout);text-decoration:underline;text-underline-offset:4px}
+.j .plus{background:var(--corn);color:#fff;border-radius:99px;padding:0 7px}
+.conf{position:fixed;top:-50px;z-index:8;pointer-events:none;font-style:normal;animation:tombe 2.6s ease-in both}
+@keyframes tombe{to{transform:translateY(112vh) rotate(300deg)}}
 #aux:not(:empty){margin-top:14px}
 .info{font-weight:650;margin:16px 0 10px;text-wrap:pretty}
 .main{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:14px}
@@ -73,9 +85,6 @@ button.c:active{transform:scale(.97)}
 .c.dos{background:var(--ket);color:var(--mayo);font:400 23px/1.1 var(--tit);display:grid;place-items:center;text-align:center;box-shadow:0 4px 0 var(--ket2)}
 .c.moi{opacity:.62}
 .c .qui{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-size:15px;font-weight:700;color:var(--gris)}
-.c.gagne{background:var(--ket);color:var(--mayo);box-shadow:0 5px 0 var(--ket2);grid-column:1/-1;padding:18px;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
-.c.gagne .qui{color:var(--mayo);font-size:18px}.c.gagne mark{color:var(--mout)}
-.c.gagne::before{content:"C’est servi !";display:block;font:400 25px/1 var(--tit);color:var(--mout);margin-bottom:10px}
 .c.pers{display:flex;align-items:center;gap:10px;min-height:64px}.c.pers em{font-style:normal;font-size:30px}
 @keyframes pop{from{transform:scale(.85) rotate(-2deg)}}
 #bar{position:sticky;bottom:0;background:var(--mout);border-top:2.5px solid var(--encre);padding:12px 16px calc(14px + env(safe-area-inset-bottom));z-index:2}
@@ -305,6 +314,77 @@ const PACKS = [
   ]
 },
 {
+  id: 'harissa', nom: 'Harissa', desc: 'Hard et humour noir : 18+, âmes sensibles dehors', coul: '#8E0F0A',
+  trou: [
+    "Papy est mort comme il a vécu : avec ____.",
+    "Bonne nouvelle, la tumeur est bénigne. Mauvaise nouvelle : ____.",
+    "J'ai avalé par politesse : ____.",
+    "Avec {joueur} au lit, ça commence par ____ et ça finit par ____.",
+    "Le crématorium propose désormais ____ en supplément.",
+    "Le légiste a mis trois heures à retirer ____.",
+    "Mon safe word, c'est « ____ ».",
+    "La veuve a retrouvé le sourire grâce à ____.",
+    "Avis Google des pompes funèbres : « Déçu par ____, je ne reviendrai pas. »",
+    "Je ne suis pas alcoolique, je suis juste accompagné par ____.",
+    "Désolé pour les draps, c'était ____.",
+    "Ce qui m'a fait débander net : ____.",
+    "Gorge profonde, mais avec ____.",
+    "Le prêtre a refusé de m'absoudre pour ____.",
+    "Dans la chambre 12 de l'EHPAD, on a surpris ____.",
+    "Dernière volonté du condamné : ____.",
+    "Le don d'organes, c'est bien. Le don de ____, c'est du vice.",
+    "Mon gynéco a appelé ses collègues pour leur montrer ____.",
+    "Mon proctologue ne me regarde plus dans les yeux depuis ____.",
+    "Le plan à trois a mal tourné à cause de ____.",
+    "Pour 20 € je suce. Pour 50 €, je rajoute ____.",
+    "On n'a jamais retrouvé le corps, mais on a retrouvé ____.",
+    "Sur OnlyFans, {joueur} cartonne grâce à ____.",
+    "Le cercueil restera fermé à cause de ____.",
+    "J'ai joui, puis j'ai pleuré en voyant ____.",
+    "Que faire d'un corps encombrant ? Pensez à ____.",
+    "Le cannibale a recraché ____.",
+    "Rien ne lubrifie mieux que ____.",
+    "Pendant la minute de silence, on a clairement entendu ____.",
+    "En prison, on m'a échangé contre ____.",
+    "Mon ex m'a laissé deux souvenirs : ____ et ____.",
+    "Elle m'a dit « mets-la-moi ». J'ai mis ____.",
+    "Le dealer était en rupture, il m'a vendu ____.",
+    "Sexe, drogue et ____ : une soirée normale chez {joueur}."
+  ],
+  rep: [
+    "une bite molle mais motivée","le trou du cul de {joueur}","une branlette au funérarium","la chatte à ta tante","une pipe de condoléances",
+    "du foutre dans les sourcils","une double pénétration administrative","un cancer du cul","les couilles de {joueur} sur le front","une turlute contre un ticket resto",
+    "une overdose un mardi matin","le cadavre de mon coloc","une veuve en chaleur","un gang bang au funérarium","de la cyprine sur le volant",
+    "une bifle réglementaire","un éjaculateur très précoce","une partouze chez les pompiers","un AVC en plein orgasme","la capote qui craque, puis le couple",
+    "un gode encore tiède","une sodomie de politesse","un trou de gloire au bricolage","une chiasse sur le lit nuptial","de la coke sur le cercueil",
+    "une ligne sniffée sur l'urne de mamie","du sang, du sperme et des paillettes","une levrette au cimetière","un micropénis avec une grande gueule","un squirt sur le canapé de ta mère",
+    "la gorge de {joueur}","un anus en fin de garantie","un rail de cendres","un vagin avec de l'écho","une branlette espagnole faite par un Belge",
+    "un doigt dans le cul en guise de bonjour","les morpions du témoin de mariage","une bite dessinée sur le défunt","un orgasme pendant le crash","un tueur en série plutôt bien monté",
+    "une fellation avec hoquet","un cul qui a fait la guerre","le stérilet de quelqu'un d'autre","un infarctus au bordel","une vieille culotte vendue aux enchères",
+    "le bukkake du comité des fêtes","un cock ring trop petit","une crucifixion érotique","un bain de sperme aux huiles essentielles","une pendaison de crémaillère qui finit en levrette",
+    "un urètre curieux","un charnier avec vue sur mer","une main coupée, mais douée","des rognons d'origine humaine","le dernier râle de papy, en sonnerie de téléphone",
+    "une salope de compétition : {joueur}","un viagra dans la tisane de l'EHPAD","un cunni en période de moules","une chaude-pisse transmise de bonne foi","un pet vaginal pendant la prière",
+    "une bite en plâtre","un crachat au bon endroit","de la merde sous les ongles","un porno avec la voix de mon GPS","un slip qui tient debout tout seul",
+    "un plan cul dans le corbillard","trois doigts et une prière","la langue de {joueur} là où le soleil ne brille pas","une autopsie participative","un boucher avec des pulsions",
+    "un masque à gaz pour le cunni","une éjac faciale sur des lunettes de vue","le foie de {joueur} en pâté","une crise cardiaque sous la dominatrice","un massage de la prostate offert par la mairie",
+    "la fosse commune","un vieux porno retrouvé avec ta tante dedans","une bouche qui a vu du pays","un trou de balle, au sens propre","des boules de geisha dans le détecteur de métaux",
+    "une nécrose mal placée","un bouc émissaire en laisse et en latex","du vomi pendant la pipe","l'enterrement de {joueur}, enfin","une amputation à l'apéro",
+    "une bière à moitié vide, avec quelqu'un dedans","les restes de mon dernier plan cul","une ceinture de chasteté rouillée","un strip-tease de croque-mort","un branleur professionnel",
+    "la queue de {joueur}, vue au microscope","un vibro branché sur une batterie de camion","un trépas en pleine levrette","une glaire dans le gloss","un notaire nu sous sa robe de chambre"
+  ],
+  qui: [
+    "d'avaler sans prévenir personne","de se faire enterrer avec son sextoy","de manger les autres en premier si l'avion s'écrase","de baiser dans un cimetière",
+    "de coucher avec le père ou la mère d'un pote","d'attraper une MST cette année","de sniffer les cendres de quelqu'un par erreur","de finir dans un documentaire criminel, côté coupable",
+    "de se masturber au travail","de faire le tapin pour rembourser ses dettes","de payer pour ne pas être vu sur une vidéo","de mourir sur les toilettes",
+    "d'appeler son ex pendant l'acte","de proposer un plan à trois ce soir","d'avoir le plus sale historique de recherche","de draguer la veuve au cimetière"
+  ],
+  plume: [
+    "Le pire truc à crier pendant un orgasme :","Ce que {joueur} murmure au lit :","La spécialité sexuelle de {joueur}, avec son nom :","Le slogan d'un crématorium low cost :",
+    "Le pire objet à retrouver dans son lit au réveil :","Une façon élégante de dire « je veux te baiser » :","Le pire moment pour péter :","Ce qu'on a gravé sur le cercueil de {joueur} :",
+    "Le titre du porno tourné dans ta ville :","Le message laissé par le tueur sur la scène de crime :","Le nom que {joueur} donne à ses parties intimes :","La pire chose à dire à une veuve :"
+  ]
+},
+{
   id: 'andalouse', nom: 'Andalouse', desc: 'Famille, boulot, études', coul: '#C96A4A',
   trou: [
     "À Noël, tonton a encore remis sur la table ____.",
@@ -458,7 +538,7 @@ let S = null; // état complet de la partie (hôte)
 const H = {
   neuf(code, moi) {
     S = { code, v: Date.now(), phase: 'lobby', hote: null, pl: [], ban: [], partis: {}, fx: [], round: 0,
-      set: { packs: ['ketchup', 'mayo'], modes: ['trou', 'qui', 'plume'], jury: 'juge', but: 7, temps: 90, custom: '' } };
+      set: { packs: ['ketchup', 'samourai', 'harissa'], modes: ['trou', 'qui', 'plume'], jury: 'juge', but: 7, temps: 90, custom: '' } };
     S.hote = this.ajoute(moi).id;
   },
   ajoute({ tk, n, a }) {
@@ -685,7 +765,8 @@ function recoitVue(m) {
   if (m.phase === 'jeu' && V && V.main && JSON.stringify(V.main) !== JSON.stringify(m.main)) ui.sel = [];
   ui.fin = m.reste > 0 ? Date.now() + m.reste : 0;
   if (!file.length && !m.fait) ui.envoi = 0;
-  V = m; dessine();
+  const fete = m.phase === 'fin' || (m.phase === 'res' && m.tour.length); const nouv = V && fete && ui.fete !== cle; if (fete) ui.fete = cle;
+  V = m; dessine(); if (nouv) confettis();
   if (!debut) { m.fx.forEach(f => fxVus.add(f.n)); debut = 1; }
   m.fx.forEach(f => { if (!fxVus.has(f.n)) { fxVus.add(f.n); vole(f); } });
 }
@@ -731,7 +812,7 @@ function dessine() {
   $('#accueil').hidden = true; $('#jeu').hidden = false;
   const f = V.phase, chef = V.moi === V.hote, enJeu = f !== 'lobby' && f !== 'fin';
   met('top', `<b>${V.code}</b><span>${enJeu ? 'Manche ' + V.round + ', but : ' + V.set.but + ' pts' : ''}</span><button data-a="menu">Menu</button>`);
-  met('strip', V.pl.map(p => `<div class="j ${p.id === V.juge && enJeu ? 'juge' : p.ok ? 'ok' : ''} ${p.on ? '' : 'off'}">${pers(p)}${p.id === V.juge && enJeu ? ' juge' : ''}${f === 'lobby' ? (p.id === V.hote ? ' (hôte)' : '') : ` <b>${p.s}</b>`}</div>`).join(''));
+  met('strip', V.pl.map(p => `<div class="j ${p.id === V.juge && enJeu ? 'juge' : p.ok ? 'ok' : ''} ${p.on ? '' : 'off'}">${pers(p)}${p.id === V.juge && enJeu ? ' juge' : ''}${f === 'lobby' ? (p.id === V.hote ? ' (hôte)' : '') : ` <b>${p.s}</b>${f === 'res' && V.gain.includes(p.id) ? '<b class="plus">+1</b>' : ''}`}</div>`).join(''));
   bandeau();
   if (f === 'lobby') salon(chef); else if (f === 'fin') podium(chef); else partie(f, chef);
   if ($('#dlg').open) menu(true);
@@ -771,7 +852,20 @@ function attente() {
 }
 function carteQ() {
   const c = V.phase === 'jeu' && V.mode === 'trou' && !V.fait ? mesCartes() : null;
-  met('q', `<div class="q"><small>${NOMS[V.mode]}</small>${V.mode === 'qui' ? 'Qui de nous est le plus susceptible ' + esc(V.q) + ' ?' : remplit(V.q, c)}</div>`);
+  const q = `<div class="q"><small>${NOMS[V.mode]}</small>${V.mode === 'qui' ? 'Qui de nous est le plus susceptible ' + esc(V.q) + ' ?' : remplit(V.q, c)}</div>`;
+  if (V.phase !== 'res') return met('q', q);
+  // résultat : le gagnant d'abord, en énorme
+  if (!V.tour.length) return met('q', `<div class="vq nul"><p class="vt">Personne ne gagne</p><p>${V.mode === 'qui' ? 'Aucune majorité, aucun point.' : 'Aucun point cette manche.'}</p></div>` + q);
+  const ids = V.mode === 'qui' ? V.tour : V.tour.map(k => V.subs[k].p), ps = ids.map(i => V.pl.find(p => p.id === i) || { n: 'Un déserteur', a: '👻' });
+  const long = Math.max(...ps.map(p => p.n.length)), moiAussi = ids.includes(V.moi);
+  met('q', `<div class="vq"><p>${V.mode === 'qui' ? 'La majorité a désigné' : ps.length > 1 ? 'Égalité, ils gagnent la manche' : moiAussi ? 'Tu gagnes la manche' : 'Gagne la manche'}</p>
+    <div class="va" style="${ps.length > 2 ? 'font-size:44px' : ''}">${ps.map(p => p.a).join('')}</div><p class="vt" style="font-size:${Math.min(ps.length > 2 ? 36 : 76, Math.floor(500 / Math.max(5, long)))}px">${ps.map(p => esc(p.n)).join('<br>')}</p>
+    ${V.mode === 'qui' ? '' : '<b class="vp">+1 point</b>'}
+    ${V.mode === 'qui' ? `<div class="vc">Le plus susceptible ${esc(V.q)}</div>` : V.tour.map(k => `<div class="vc">${remplit(V.q, V.subs[k].c)}</div>`).join('')}</div>`);
+}
+function confettis() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.className = 'conf'; e.textContent = ['🍟', '🎉', '🌶️', '🏆'][i % 4]; e.style.cssText = `left:${alea(96)}%;animation-delay:${alea(700)}ms;font-size:${20 + alea(20)}px`; document.body.append(e); setTimeout(() => e.remove(), 3400); }
 }
 function partie(f, chef) {
   const juge = V.moi === V.juge, force = chef && f !== 'res' ? '<div class="rang"><button class="lien" data-a="force">Passer sans attendre</button></div>' : '';
@@ -805,12 +899,12 @@ function partie(f, chef) {
     const v = n => n ? `<b>${n} voix</b>` : '';
     if (V.mode === 'qui') {
       const par = V.pl.map(p => ({ p, q: Object.keys(V.votes).filter(x => V.votes[x] === p.id) })).filter(x => x.q.length).sort((a, b) => b.q.length - a.q.length);
-      aux = `<p class="info">${V.tour.length ? 'La majorité a parlé : ' + V.gain.map(nom).map(esc).join(', ') + (V.gain.length > 1 ? ' marquent' : ' marque') + ' 1 point.' : 'Aucune majorité, personne ne marque.'}</p>`;
-      liste = `<div class="liste">${par.map(({ p, q }) => `<div class="c ${V.tour.includes(p.id) ? 'gagne' : ''}">${p.a} ${esc(p.n)}<span class="qui"><span>Voté par ${q.map(nom).map(esc).join(', ')}</span></span></div>`).join('')}</div>`;
+aux = V.gain.length ? `<p class="info">${V.gain.map(nom).map(esc).join(', ')} ${V.gain.length > 1 ? 'ont' : 'a'} voté comme la majorité : +1 point.</p>` : '';
+      liste = `<div class="liste">${par.map(({ p, q }) => `<div class="c">${p.a} ${esc(p.n)}<span class="qui"><span>Voté par ${q.map(nom).map(esc).join(', ')}</span></span></div>`).join('')}</div>`;
     } else {
-      aux = V.tour.length ? '' : '<p class="info">Personne ne gagne cette manche.</p>';
-      const o = V.subs.map((s, k) => ({ s, k })).sort((a, b) => V.tour.includes(b.k) - V.tour.includes(a.k) || b.s.nb - a.s.nb);
-      liste = `<div class="liste">${o.map(({ s, k }) => `<div class="c ${V.tour.includes(k) ? 'gagne' : ''}">${remplit(V.q, s.c)}<span class="qui"><span>${esc(nom(s.p))}</span>${v(s.nb)}</span></div>`).join('')}</div>`;
+      const o = V.subs.map((s, k) => ({ s, k })).filter(x => !V.tour.includes(x.k)).sort((a, b) => b.s.nb - a.s.nb);
+      aux = o.length && V.tour.length ? '<p class="info">Les autres réponses</p>' : '';
+      liste = `<div class="liste">${o.map(({ s }) => `<div class="c">${remplit(V.q, s.c)}<span class="qui"><span>${esc(nom(s.p))}</span>${v(s.nb)}</span></div>`).join('')}</div>`;
     }
     const sc = V.pl.map(p => p.s).sort((a, b) => b - a), fin = sc[0] >= V.set.but && sc[0] !== sc[1];
     bar = emos() + (chef ? btn(fin ? 'Voir le podium' : 'Manche suivante', 'suite') : `<p>${esc(nom(V.hote))} lance la suite.</p>`);
