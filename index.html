@@ -635,6 +635,95 @@ const PACKS = [
   ]
 },
 {
+  id: 'tonton', nom: 'Tonton', desc: 'Racistes, beaufs, riches, Parisiens : ils prennent tous', coul: '#5B3A8C',
+  trou: [
+    "Tonton a fait un test ADN. Depuis, il ne parle plus que de ____.",
+    "« Je ne suis pas raciste, mon meilleur ami est ____. »",
+    "« On ne peut plus rien dire ! », hurle tonton depuis quarante minutes, avant d'évoquer ____.",
+    "Le facho du village a fini sa soirée au kebab, en larmes, à cause de ____.",
+    "Tonton veut fermer les frontières, mais il passe ses vacances à l'étranger avec ____.",
+    "« C'était mieux avant », dit tonton. Avant, il y avait ____.",
+    "Tonton a été bloqué sur Facebook après avoir confondu un ministre avec ____.",
+    "Le grand remplacement a commencé : tonton a été remplacé par ____.",
+    "Tonton boycotte tout ce qui vient d'ailleurs, sauf ____.",
+    "Meeting du parti : douze participants, dont ____.",
+    "Le test ADN de tonton est formel : 50 % ch'ti, 50 % ____.",
+    "L'influenceuse pleure en story : sa marque de thé détox contenait ____.",
+    "Code promo {joueur}20 : moins 20 % sur ____.",
+    "Le patron a supprimé les primes, mais il a offert à chacun ____.",
+    "« Moi, je suis parti de rien », dit l'héritier, assis sur ____.",
+    "Un Parisien en vacances dans le Nord demande s'il existe une version vegan de ____.",
+    "Le Parisien a porté plainte contre le coq, les cloches et ____.",
+    "Dans le Nord, on pleure deux fois : quand on arrive, et quand on découvre ____.",
+    "Baraque à frites, 2 h du matin : une grande frite, une fricadelle et ____.",
+    "Au carnaval de Dunkerque, {joueur} s'est réveillé dans les bras de ____.",
+    "Le coach en développement personnel m'a facturé 3 000 € pour ____.",
+    "Le beauf a tuné sa Clio avec ____.",
+    "Le milliardaire part sur Mars. Il emmène ____ et laisse tout le reste brûler.",
+    "Sur son yacht, il possède un héliport, deux piscines et ____.",
+    "Le maître nageur du camping, sa chaîne en or et ____ : trio de l'été.",
+    "« Je dis tout haut ce que tout le monde pense tout bas : ____. »"
+  ],
+  rep: [
+    "un tonton « pas raciste, mais »",
+    "le test ADN de tonton, brûlé dans l'évier",
+    "un facho amoureux de son kebabier",
+    "un complotiste avec le Wi-Fi des voisins",
+    "un raciste sauvé par le médecin qu'il voulait expulser",
+    "la déception de tonton devant l'arbre généalogique",
+    "un nostalgique d'une époque qu'il n'a pas connue",
+    "une croix gammée dessinée à l'envers par un abruti",
+    "un skinhead avec des implants capillaires",
+    "un débat télé entre quatre cons",
+    "un drapeau fabriqué à l'autre bout du monde",
+    "le QI de tonton, en degrés Celsius",
+    "un patriote domicilié en Suisse",
+    "un fils à papa en stage chez papa",
+    "un influenceur sans filtre, vu de près",
+    "un placement de produit à un enterrement",
+    "un coach de vie au RSA",
+    "une formation en ligne vendue par un pigeon à des pigeons",
+    "un patron qui dit « on est tous dans le même bateau » depuis son yacht",
+    "une prime de Noël en chèque-cadeau de 5 €",
+    "un baby-foot à la place d'une augmentation",
+    "un Parisien qui découvre une vache",
+    "un bobo en trottinette, encastré dans un tracteur",
+    "un brunch à 48 € avec un demi-œuf",
+    "un beauf torse nu avec une glacière",
+    "une Clio plus chère à tuner qu'à acheter",
+    "un barbecue surveillé par six mecs inutiles",
+    "un jet-ski en laisse derrière un camping-car",
+    "un tatouage tribal sur un comptable",
+    "un maroilles oublié dans la boîte à gants",
+    "une fricadelle dont on tait la composition",
+    "un Ch'ti à 3 grammes qui veut t'embrasser",
+    "un carnavaleux perdu depuis février",
+    "une baraque à frites en guise de lieu de culte",
+    "la mer du Nord en slip, en janvier",
+    "un riche qui parle de « fin de mois difficile »",
+    "un notaire en Crocs sur un voilier",
+    "le melon de {joueur}"
+  ],
+  qui: [
+    "de devenir le tonton gênant du réveillon",
+    "de découvrir un secret de famille avec un test ADN",
+    "de lancer une formation en ligne pour arnaquer des pigeons",
+    "de tuner une voiture qui ne roule plus",
+    "de devenir riche et d'oublier tout le monde",
+    "de se battre pour la dernière frite",
+    "de partager une fake news sans lire l'article",
+    "de finir à poil au carnaval de Dunkerque"
+  ],
+  plume: [
+    "« Je ne suis pas raciste, mais… » Fais taire tonton en une phrase :",
+    "Le résultat du test ADN de {joueur} :",
+    "Le slogan de campagne du pire candidat possible :",
+    "La publication de l'influenceur après un tremblement de terre :",
+    "La phrase d'un patron qui annonce 200 licenciements avec le sourire :",
+    "L'avis Google d'un Parisien sur le Nord :"
+  ]
+},
+{
   id: 'andalouse', nom: 'Andalouse', desc: 'Famille, boulot, études', coul: '#C96A4A',
   trou: [
     "À Noël, tonton a encore remis sur la table ____.",
@@ -796,7 +885,7 @@ let S = null; // état complet de la partie (hôte)
 const H = {
   neuf(code, moi) {
     S = { code, v: Date.now(), phase: 'lobby', hote: null, pl: [], ban: [], partis: {}, fx: [], round: 0,
-      set: { packs: ['ketchup', 'samourai', 'harissa'], modes: ['trou', 'qui', 'plume'], jury: 'juge', but: 7, temps: 90, custom: '' } };
+      set: { packs: ['ketchup', 'samourai', 'harissa', 'tonton'], modes: ['trou', 'qui', 'plume'], jury: 'juge', but: 7, temps: 90, custom: '' } };
     S.hote = this.ajoute(moi).id;
   },
   ajoute({ tk, n, a }) {
