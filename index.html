@@ -467,7 +467,7 @@ const H = {
     return p;
   },
   p: id => S.pl.find(p => p.id === id),
-  on: p => p.id === S.hote || Date.now() - p.vu < 20000,
+  on: p => p.bot || p.id === S.hote || Date.now() - p.vu < 20000,
   actifs() { return S.pl.filter(p => this.on(p)); },
   perso() {
     const l = S.set.custom.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 400);
@@ -560,6 +560,27 @@ const H = {
     if (S.juge === p.id && (S.phase === 'jeu' || S.phase === 'juge')) { S.juge = null; if (S.phase === 'juge') this.phase('vote'); }
     this.verifie();
   },
+  bot() { // joueur automatique, géré par l'appareil de l'hôte
+    if (S.pl.length >= MAXJ) return toast('La salle est pleine.');
+    const pris = S.pl.map(p => p.n), n = melange(BOTS.filter(x => !pris.includes(x)))[0] || 'Bot ' + uid(3);
+    this.ajoute({ tk: 'bot' + uid(12), n, a: '🤖' }).bot = 1;
+  },
+  joueBots() {
+    let agi = false;
+    for (const p of S.pl.filter(p => p.bot)) {
+      if (alea(3)) continue; // petit temps de réflexion
+      if (S.phase === 'juge' && S.juge === p.id) {
+        const k = S.subs.findIndex((_, i) => !S.rev.includes(i));
+        this.action(p, k >= 0 ? { t: 'retourne', k } : { t: 'choix', k: alea(S.subs.length) }); agi = true;
+      } else if (this.attendus().includes(p) && !this.fait(p)) {
+        if (S.phase === 'jeu' && S.mode === 'trou') this.action(p, { t: 'cartes', c: melange(p.main.map((c, i) => ({ i, c, x: 'joker' }))).sort((a, b) => (a.c === LIBRE) - (b.c === LIBRE)).slice(0, S.nb) });
+        else if (S.phase === 'jeu') { let x = this.pioche('rep'); while (x === LIBRE) x = this.pioche('rep'); this.action(p, { t: 'texte', x }); }
+        else { const l = S.mode === 'qui' ? S.pl.map(x => x.id) : S.subs.map((_, k) => k).filter(k => S.subs[k].p !== p.id); this.action(p, { t: 'vote', k: l[alea(l.length)] }); }
+        agi = true;
+      }
+    }
+    return agi;
+  },
   action(p, a) {
     const chef = p.id === S.hote;
     switch (a.t) {
@@ -580,10 +601,11 @@ const H = {
       case 'emo': if (!EMOS.includes(a.e)) return; S.fx = [...S.fx, { n: S.v + ':' + uid(4), e: a.e, q: p.n }].slice(-6); break;
       case 'set': if (!chef || S.phase !== 'lobby') return; Object.assign(S.set, a.s); break;
       case 'go': if (chef && S.phase === 'lobby') this.demarre(); break;
+      case 'bot': if (chef && S.phase === 'lobby') this.bot(); break;
       case 'force': if (chef) this.avance(); break;
       case 'suite': if (chef && S.phase === 'res') this.suite(); break;
       case 'salon': if (chef && S.phase === 'fin') { S.phase = 'lobby'; S.pl = S.pl.filter(x => this.on(x)); } break;
-      case 'vire': if (chef) { const x = this.p(a.k); if (x && x !== p) { S.ban.push(x.tk); this.retire(x); H.dit(x.tk, { vire: 1 }); } } break;
+      case 'vire': if (chef) { const x = this.p(a.k); if (x && x !== p) { this.retire(x); if (x.bot) break; S.ban.push(x.tk); H.dit(x.tk, { vire: 1 }); } } break;
     }
     this.verifie();
   },
@@ -605,7 +627,7 @@ const H = {
   diffuse() {
     if (!S) return; S.v++; S.maj = Date.now(); this.hb = Date.now(); ecrit('sauce_hote', S);
     const moi = this.p(S.hote); recoitVue(this.vue(moi));
-    S.pl.forEach(p => { if (p !== moi) this.dit(p.tk, this.vue(p)); });
+    S.pl.forEach(p => { if (p !== moi && !p.bot) this.dit(p.tk, this.vue(p)); });
   },
   recu(m) {
     if (!S || !m || typeof m.tk !== 'string') return; this.tic();
@@ -634,6 +656,7 @@ const H = {
    CLIENT — tout le monde, hôte compris
    ============================================================ */
 const AVS = ['🍟', '🌭', '🍔', '🧀', '🌶️', '🍺', '🥒', '🥚', '🐷', '🦞', '🐓', '🐙', '🥖', '🍗', '🧅', '💩'];
+const BOTS = ['Bot Cornichon', 'Bot Cervelas', 'Bot Merguez', 'Bot Andouille', 'Bot Chipolata', 'Bot Boudin', 'Bot Rillettes', 'Bot Knacki'];
 const EMOS = ['😂', '🤮', '😱', '🔥', '👏', '💀'];
 let V = null, moi = lit('sauce_moi') || { tk: uid(24), n: '', a: AVS[alea(AVS.length)] }, salle = null, estHote = false;
 let ui = {}, file = [], seq = Date.now(), vuLe = 0, debut = 0, verrou = null, boucle = null, brouillon = '', fxVus = new Set();
@@ -721,7 +744,7 @@ function bandeau() {
 function salon(chef) {
   const s = V.set, n = V.pl.filter(p => p.on).length;
   met('q', '');
-  met('aux', `<p style="text-align:center;font-weight:650">Le code de la salle</p><div class="grand">${V.code}</div>${btn('Inviter mes amis', 'partage', 'noir')}`);
+  met('aux', `<p style="text-align:center;font-weight:650">Le code de la salle</p><div class="grand">${V.code}</div>${btn('Inviter mes amis', 'partage', 'noir')}${chef && V.pl.length < MAXJ ? '<div class="rang" style="margin-top:10px"><button class="lien" data-a="bot">Ajouter un bot</button></div>' : ''}`);
   const packs = PACKS.map(k => chef
     ? `<button class="opt" style="--c:${k.coul}" data-a="pack" data-k="${k.id}" aria-pressed="${s.packs.includes(k.id)}"><i></i><span>${k.nom}<small>${k.desc}</small></span></button>` : '').join('');
   const seg = (cle, l) => `<div class="seg">${l.map(([v, t]) => `<button data-a="seg" data-k="${cle}" data-v="${v}" aria-pressed="${String(s[cle]) === String(v)}">${t}</button>`).join('')}</div>`;
@@ -879,7 +902,7 @@ function tourne() {
   clearInterval(boucle); let n = 0;
   boucle = setInterval(() => {
     n++;
-    if (estHote) H.tic();
+    if (estHote) { H.tic(); if (H.joueBots()) H.pousse(); }
     else {
       if (!V || n % 4 === 0) bonjour(!V || Date.now() - vuLe > 9000 ? 1 : 0);
       if (file.length && n % 2 === 0) vide();
@@ -890,7 +913,7 @@ function tourne() {
   try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch {}
 }
 function quitte(dire) {
-  if (dire) { if (estHote) S.pl.forEach(p => p.id !== S.hote && H.dit(p.tk, { ferme: 1 })); else Net.envoie('h', { tk: moi.tk, bye: 1 }); }
+  if (dire) { if (estHote) S.pl.forEach(p => p.id !== S.hote && !p.bot && H.dit(p.tk, { ferme: 1 })); else Net.envoie('h', { tk: moi.tk, bye: 1 }); }
   clearInterval(boucle); clearTimeout(H.dt); if (estHote) ecrit('sauce_hote', null); ecrit('sauce_salle', null);
   S = V = null; estHote = false; file = []; ui = {}; debut = 0; verrou && verrou(); verrou = null;
   const t = Net.tour; setTimeout(() => { if (Net.tour === t) Net.ferme(); }, dire ? 500 : 0);

@@ -17,6 +17,8 @@ Tout tient dans `index.html` : pas de serveur, pas de compte, pas d'installation
 2. Il partage le lien ou le code.
 3. À partir de 3 joueurs, il lance la partie.
 
+Pas assez de monde ? L'hôte peut toucher **Ajouter un bot** dans la salle. Un bot se retire depuis **Menu > Sortir**.
+
 **L'hôte doit garder le jeu affiché** : c'est son appareil qui fait tourner la partie. S'il recharge la page, la partie reprend où elle en était.
 
 ## Ajouter des cartes
